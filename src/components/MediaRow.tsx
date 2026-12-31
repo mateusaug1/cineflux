@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight, Film, Play, Tv } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import type { MediaItem } from '../types/media';
 
 interface MediaRowProps {
@@ -9,6 +10,7 @@ interface MediaRowProps {
 }
 
 export const MediaRow: React.FC<MediaRowProps> = ({ title, items, onSelect }) => {
+  const { t } = useLanguage();
   const rowRef = useRef<HTMLDivElement>(null);
 
   const scrollBy = (direction: 'left' | 'right') => {
@@ -29,7 +31,7 @@ export const MediaRow: React.FC<MediaRowProps> = ({ title, items, onSelect }) =>
       <div className="mb-3.5 flex items-center justify-between">
         <h2 className="text-lg font-bold tracking-tight text-white md:text-2xl">{title}</h2>
         <span className="text-xs font-medium text-zinc-400">
-          {items.length} {items.length === 1 ? 'título' : 'títulos'}
+          {items.length} {items.length === 1 ? t.home.titleSingular : t.home.titlePlural}
         </span>
       </div>
 
@@ -37,7 +39,7 @@ export const MediaRow: React.FC<MediaRowProps> = ({ title, items, onSelect }) =>
         {/* Left Scroll Button */}
         <button
           onClick={() => scrollBy('left')}
-          aria-label={`Rolar ${title} para a esquerda`}
+          aria-label={`Scroll ${title} left`}
           className="absolute top-0 bottom-0 left-0 z-20 hidden w-11 items-center justify-center rounded-r-md bg-black/70 text-white opacity-0 backdrop-blur-sm transition group-hover/row:opacity-100 hover:bg-black/90 md:flex cursor-pointer"
         >
           <ChevronLeft className="h-7 w-7" />
@@ -80,12 +82,12 @@ export const MediaRow: React.FC<MediaRowProps> = ({ title, items, onSelect }) =>
                   {item.kind === 'movie' ? (
                     <>
                       <Film className="h-3 w-3" />
-                      Filme
+                      {t.modal.movieBadge}
                     </>
                   ) : (
                     <>
                       <Tv className="h-3 w-3 text-[#E50914]" />
-                      Série
+                      {t.modal.seriesBadge}
                     </>
                   )}
                 </span>

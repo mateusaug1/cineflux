@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Volume2, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import type { ActivePlayback } from '../types/media';
 
 interface VideoPlayerModalProps {
@@ -35,6 +36,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
   onClose,
   onPlaybackError,
 }) => {
+  const { t } = useLanguage();
   const [hasError, setHasError] = useState(false);
 
   if (!playback) return null;
@@ -55,7 +57,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-white/20 cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
-            Voltar
+            {t.player.back}
           </button>
           <div>
             <h3 className="text-sm font-bold text-white md:text-base">{playback.title}</h3>
@@ -68,13 +70,13 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         <div className="flex items-center gap-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-300 sm:inline-flex">
             <Volume2 className="h-3.5 w-3.5 text-[#E50914]" />
-            Áudio: {playback.audioTrack}
+            {t.player.audio}: {playback.audioTrack}
           </span>
           <button
             id="player-close-btn"
             onClick={onClose}
             className="rounded-full p-2 text-zinc-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
-            aria-label="Fechar player"
+            aria-label={t.player.close}
           >
             <X className="h-5 w-5" />
           </button>
@@ -103,9 +105,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
               if (!hasError) {
                 setHasError(true);
                 onClose();
-                onPlaybackError(
-                  'Não foi possível carregar o fluxo de vídeo a partir da URL informada.'
-                );
+                onPlaybackError(t.player.playbackErrorReason);
               }
             }}
             className="max-h-[85vh] w-full max-w-6xl rounded-lg bg-black shadow-2xl outline-none"

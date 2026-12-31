@@ -1,5 +1,7 @@
 import React from 'react';
 import { ArrowRight, Film, Play, ShieldCheck, Tv } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface LandingPageProps {
   onEnterCatalog: () => void;
@@ -14,6 +16,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   movieCount,
   seriesCount,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#141414] text-white flex flex-col justify-between">
       {/* Cinematic red/black gradient background */}
@@ -44,25 +48,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </span>
         </div>
 
-        <button
-          id="landing-admin-top-btn"
-          onClick={onEnterAdmin}
-          className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-black/50 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-md transition hover:border-[#E50914] hover:bg-[#E50914]/15 hover:text-white cursor-pointer"
-        >
-          <ShieldCheck className="h-4 w-4 text-[#E50914]" />
-          Admin
-        </button>
+        <div className="flex items-center gap-3">
+          <LanguageSelector />
+          <button
+            id="landing-admin-top-btn"
+            onClick={onEnterAdmin}
+            className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-black/50 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-md transition hover:border-[#E50914] hover:bg-[#E50914]/15 hover:text-white cursor-pointer"
+          >
+            <ShieldCheck className="h-4 w-4 text-[#E50914]" />
+            {t.landing.adminBtn}
+          </button>
+        </div>
       </header>
 
       {/* Center Hero Content */}
       <main className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 py-12 text-center">
         <h1 className="font-display text-6xl leading-none tracking-wide text-white drop-shadow-lg sm:text-7xl md:text-8xl">
-          CINEMA SEM <span className="text-[#E50914]">LIMITES</span>
+          {t.landing.headlineStart}{' '}
+          <span className="text-[#E50914]">{t.landing.headlineAccent}</span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg md:text-xl">
-          Explore filmes, séries e temporadas completas com múltiplas faixas de
-          áudio, reprodução instantânea e catálogo gerenciado localmente.
+          {t.landing.subtitle}
         </p>
 
         {/* Primary CTA */}
@@ -73,7 +80,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             className="group inline-flex items-center gap-3 rounded-md bg-[#E50914] px-8 py-4 text-lg font-bold text-white shadow-[0_0_30px_rgba(229,9,20,0.45)] transition-all duration-200 hover:scale-[1.03] hover:bg-[#F40612] active:scale-[0.99] cursor-pointer"
           >
             <Play className="h-5 w-5 fill-current" />
-            Entrar no Catálogo
+            {t.landing.enterCatalog}
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </button>
 
@@ -83,7 +90,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             className="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900/80 px-6 py-4 text-base font-semibold text-zinc-200 backdrop-blur-sm transition hover:border-zinc-500 hover:bg-zinc-800 hover:text-white cursor-pointer"
           >
             <ShieldCheck className="h-5 w-5 text-[#E50914]" />
-            Painel Admin
+            {t.landing.adminPanel}
           </button>
         </div>
 
@@ -92,13 +99,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-2">
             <Film className="h-4 w-4 text-[#E50914]" />
             <span>
-              <strong className="text-white">{movieCount}</strong> Filmes disponíveis
+              <strong className="text-white">{movieCount}</strong> {t.landing.moviesCount}
             </span>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-2">
             <Tv className="h-4 w-4 text-[#E50914]" />
             <span>
-              <strong className="text-white">{seriesCount}</strong> Séries no catálogo
+              <strong className="text-white">{seriesCount}</strong> {t.landing.seriesCount}
             </span>
           </div>
         </div>
@@ -106,13 +113,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* Footer */}
       <footer className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-6 text-xs text-zinc-500 sm:flex-row md:px-12">
-        <p>CineFlux Streaming • Catálogo local com persistência JSON</p>
+        <p>{t.landing.footerText}</p>
         <button
           id="landing-admin-footer-btn"
           onClick={onEnterAdmin}
           className="text-zinc-400 underline-offset-4 transition hover:text-white hover:underline cursor-pointer"
         >
-          Acesso Administrativo
+          {t.landing.adminAccess}
         </button>
       </footer>
     </div>

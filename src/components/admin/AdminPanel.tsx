@@ -12,6 +12,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { LanguageSelector } from '../LanguageSelector';
 import { AdminLogin } from './AdminLogin';
 import { MoviesManager } from './MoviesManager';
 import { SeriesManager } from './SeriesManager';
@@ -24,6 +26,7 @@ type AdminTab = 'movies' | 'series';
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
   const { db, exportJson, importJson, resetToExample } = useCatalog();
+  const { t } = useLanguage();
   const [authenticated, setAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState<AdminTab>('movies');
   const [feedback, setFeedback] = useState<{
@@ -61,23 +64,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-800 cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
-              Catálogo
+              {t.admin.catalogBtn}
             </button>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-[#E50914]" />
               <div>
                 <h1 className="text-lg font-bold text-white leading-tight">
-                  CineFlux Admin
+                  {t.admin.title}
                 </h1>
                 <p className="text-[11px] text-zinc-400">
-                  {db.movies.length} filmes • {db.series.length} séries
+                  {db.movies.length} {t.home.moviesRow.toLowerCase()} •{' '}
+                  {db.series.length} {t.home.seriesRow.toLowerCase()}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* JSON Export / Import Actions */}
+          {/* JSON Export / Import Actions & Language */}
           <div className="flex flex-wrap items-center gap-2.5">
+            <LanguageSelector />
+
             <input
               ref={fileInputRef}
               id="admin-import-json-input"
@@ -93,13 +99,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
                 exportJson();
                 setFeedback({
                   ok: true,
-                  message: 'Arquivo db.json exportado com sucesso!',
+                  message: t.admin.exportedMsg,
                 });
               }}
               className="inline-flex items-center gap-2 rounded-lg bg-[#E50914] px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-[#F40612] cursor-pointer"
             >
               <Download className="h-4 w-4" />
-              Exportar JSON
+              {t.admin.exportJson}
             </button>
 
             <button
@@ -108,7 +114,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
               className="inline-flex items-center gap-2 rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-xs font-bold text-white transition hover:bg-zinc-700 cursor-pointer"
             >
               <Upload className="h-4 w-4" />
-              Importar JSON
+              {t.admin.importJson}
             </button>
 
             <button
@@ -117,14 +123,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
                 resetToExample();
                 setFeedback({
                   ok: true,
-                  message: 'Catálogo restaurado para os dados iniciais (db.example.json).',
+                  message: t.admin.resetMsg,
                 });
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:bg-zinc-800 cursor-pointer"
-              title="Restaurar dados de exemplo"
+              title={t.admin.resetExample}
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Restaurar Exemplo
+              {t.admin.resetExample}
             </button>
 
             <button
@@ -133,7 +139,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
               className="inline-flex items-center gap-1.5 rounded-lg border border-red-900/40 bg-red-950/30 px-3 py-2 text-xs font-medium text-red-400 transition hover:bg-red-900/40 cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
-              Sair
+              {t.admin.logout}
             </button>
           </div>
         </div>
@@ -161,7 +167,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
               onClick={() => setFeedback(null)}
               className="text-xs underline opacity-80 hover:opacity-100 cursor-pointer"
             >
-              Fechar
+              {t.admin.closeFeedback}
             </button>
           </div>
         )}
@@ -178,7 +184,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
             }`}
           >
             <Film className="h-4 w-4" />
-            Filmes ({db.movies.length})
+            {t.admin.moviesTab} ({db.movies.length})
           </button>
 
           <button
@@ -191,7 +197,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
             }`}
           >
             <Tv className="h-4 w-4" />
-            Séries e Temporadas ({db.series.length})
+            {t.admin.seriesTab} ({db.series.length})
           </button>
         </div>
 

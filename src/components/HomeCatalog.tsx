@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Info, Play, Sparkles } from 'lucide-react';
+import { Film, Info, Play, Settings, Sparkles } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import { useLanguage } from '../context/LanguageContext';
 import type { ActivePlayback, MediaItem } from '../types/media';
 import { MediaDetailModal } from './MediaDetailModal';
 import { MediaRow } from './MediaRow';
@@ -18,6 +19,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
   onGoAdmin,
 }) => {
   const { db } = useCatalog();
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<CatalogFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
@@ -61,6 +63,9 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
   const featuredItem: MediaItem | null =
     movieItems[0] || seriesItems[0] || null;
 
+  const isCatalogCompletelyEmpty =
+    db.movies.length === 0 && db.series.length === 0;
+
   const triggerUnavailable = (title: string, reason: string) => {
     setUnavailable({ open: true, title, reason });
   };
@@ -70,8 +75,8 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
     if (featuredItem.kind === 'movie') {
       if (!featuredItem.videoUrl?.trim()) {
         triggerUnavailable(
-          `${featuredItem.title} — Indisponível`,
-          'Nenhuma URL de vídeo válida foi cadastrada.'
+          `${featuredItem.title} — ${t.modal.movieUnavailableTitle}`,
+          t.modal.movieUnavailableReason
         );
         return;
       }
@@ -87,6 +92,8 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
     }
   };
 
+  const showHero = Boolean(featuredItem && !query);
+
   return (
     <div className="min-h-screen bg-[#141414] pb-16 text-white">
       <Navbar
@@ -98,8 +105,8 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
         onGoAdmin={onGoAdmin}
       />
 
-      {/* Hero Banner (shown when not searching) */}
-      {featuredItem && !query && (
+      {/* Hero Banner (shown when catalog has items and not searching) */}
+      {showHero && featuredItem && (
         <section className="relative mb-8 flex min-h-[72vh] w-full items-end overflow-hidden pt-20">
           <img
             src={featuredItem.backdropUrl || featuredItem.posterUrl}
@@ -113,7 +120,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded bg-[#E50914]/90 px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-white">
                 <Sparkles className="h-3.5 w-3.5" />
-                Destaque CineFlux
+                {t.home.featuredBadge}
               </div>
 
               <h1 className="font-display text-5xl leading-none tracking-wide text-white drop-shadow-lg sm:text-6xl md:text-7xl">
@@ -131,7 +138,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
                   className="inline-flex items-center gap-2.5 rounded-md bg-[#E50914] px-7 py-3 text-base font-bold text-white shadow-lg transition hover:bg-[#F40612] cursor-pointer"
                 >
                   <Play className="h-5 w-5 fill-current" />
-                  Assistir
+                  {t.home.watch}
                 </button>
                 <button
                   id="hero-info-btn"
@@ -139,7 +146,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
                   className="inline-flex items-center gap-2 rounded-md bg-white/20 px-6 py-3 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/30 cursor-pointer"
                 >
                   <Info className="h-5 w-5" />
-                  Mais Informações
+                  {t.home.moreInfo}
                 </button>
               </div>
             </div>
@@ -147,36 +154,63 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
         </section>
       )}
 
-      {/* Spacer if searching */}
-      {query && <div className="pt-24" />}
+      {/* Always reserve top space below the fixed Navbar when Hero is not shown */}
+      {!showHero && <div className="pt-28 sm:pt-24" />}
 
-      {/* Catalog Carousels */}
+      {/* Catalog Carousels or Empty States */}
       <main className="relative z-10 mx-auto max-w-[1600px]">
-        {(filter === 'all' || filter === 'movies') && (
-          <MediaRow
-            title="Filmes"
-            items={filteredMovies}
-            onSelect={setSelectedItem}
-          />
-        )}
-
-        {(filter === 'all' || filter === 'series') && (
-          <MediaRow
-            title="Séries"
-            items={filteredSeries}
-            onSelect={setSelectedItem}
-          />
-        )}
-
-        {filteredMovies.length === 0 && filteredSeries.length === 0 && (
-          <div className="mx-4 rounded-xl border border-zinc-800 bg-[#181818] p-12 text-center md:mx-10">
-            <p className="text-lg font-semibold text-zinc-200">
-              Nenhum título encontrado para &ldquo;{searchQuery}&rdquo;.
+        {isCatalogCompletelyEmpty ? (
+          <div
+            id="empty-catalog-state"
+            className="mx-4 mt-6 flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#181818] px-6 py-16 text-center shadow-xl md:mx-10"
+          >
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E50914]/15 text-[#E50914]">
+              <Film className="h-8 w-8" />
+            </div>
+            <h2 className="text-2xl font-bold text-white">
+              {t.home.emptyCatalogTitle}
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
+              {t.home.emptyCatalogDesc}
             </p>
-            <p className="mt-1 text-sm text-zinc-400">
-              Tente outro termo ou adicione novos títulos no Painel Admin.
-            </p>
+            <button
+              id="empty-catalog-admin-btn"
+              onClick={onGoAdmin}
+              className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#E50914] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#F40612] cursor-pointer"
+            >
+              <Settings className="h-4 w-4" />
+              {t.home.goToAdmin}
+            </button>
           </div>
+        ) : (
+          <>
+            {(filter === 'all' || filter === 'movies') && (
+              <MediaRow
+                title={t.home.moviesRow}
+                items={filteredMovies}
+                onSelect={setSelectedItem}
+              />
+            )}
+
+            {(filter === 'all' || filter === 'series') && (
+              <MediaRow
+                title={t.home.seriesRow}
+                items={filteredSeries}
+                onSelect={setSelectedItem}
+              />
+            )}
+
+            {filteredMovies.length === 0 && filteredSeries.length === 0 && (
+              <div className="mx-4 rounded-xl border border-zinc-800 bg-[#181818] p-12 text-center md:mx-10">
+                <p className="text-lg font-semibold text-zinc-200">
+                  {t.home.noSearchResults} &ldquo;{searchQuery}&rdquo;.
+                </p>
+                <p className="mt-1 text-sm text-zinc-400">
+                  {t.home.noSearchHint}
+                </p>
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -193,7 +227,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
         playback={playback}
         onClose={() => setPlayback(null)}
         onPlaybackError={(reason) =>
-          triggerUnavailable('Erro na Reprodução', reason)
+          triggerUnavailable(t.player.playbackErrorTitle, reason)
         }
       />
 

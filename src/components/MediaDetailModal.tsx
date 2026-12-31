@@ -9,6 +9,7 @@ import {
   Tv,
   X,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import type { ActivePlayback, Episode, MediaItem } from '../types/media';
 
 interface MediaDetailModalProps {
@@ -24,6 +25,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
   onPlay,
   onUnavailable,
 }) => {
+  const { t } = useLanguage();
   const [selectedAudio, setSelectedAudio] = useState<string>('Original');
   const [selectedSeason, setSelectedSeason] = useState<number>(1);
 
@@ -45,8 +47,8 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
     if (item.kind !== 'movie') return;
     if (!item.videoUrl || !item.videoUrl.trim()) {
       onUnavailable(
-        `${item.title} — Indisponível`,
-        'Nenhuma URL de vídeo válida foi cadastrada para este filme.'
+        `${item.title} — ${t.modal.movieUnavailableTitle}`,
+        t.modal.movieUnavailableReason
       );
       return;
     }
@@ -62,15 +64,15 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
   const handlePlayEpisode = (episode: Episode, seasonNumber: number) => {
     if (!episode.active) {
       onUnavailable(
-        'Episódio Indisponível',
-        `O episódio "${episode.title}" (${episode.id || 'sem ID'}) está marcado como Inativo no momento.`
+        t.modal.unavailableTitle,
+        `"${episode.title}" (${episode.id || 'N/A'}) ${t.modal.episodeInactiveReason}`
       );
       return;
     }
     if (!episode.id?.trim() || !episode.videoUrl?.trim()) {
       onUnavailable(
-        'Episódio Indisponível',
-        `O episódio "${episode.title}" possui URL ou ID inválido para reprodução.`
+        t.modal.unavailableTitle,
+        `"${episode.title}" ${t.modal.episodeInvalidReason}`
       );
       return;
     }
@@ -93,8 +95,8 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
 
     if (!firstAvailable) {
       onUnavailable(
-        'Nenhum Episódio Disponível',
-        `A Temporada ${selectedSeason} de "${item.title}" ainda não possui episódios cadastrados.`
+        t.modal.noEpisodesTitle,
+        `${t.modal.seasonSingular} ${selectedSeason} (${item.title}) ${t.modal.noEpisodesSeasonReason}`
       );
       return;
     }
@@ -122,7 +124,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
           id="modal-close-btn"
           onClick={onClose}
           className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#141414]/85 text-white transition hover:bg-[#E50914] cursor-pointer"
-          aria-label="Fechar detalhes"
+          aria-label={t.player.close}
         >
           <X className="h-5 w-5" />
         </button>
@@ -145,12 +147,12 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                 {item.kind === 'movie' ? (
                   <>
                     <Film className="h-3.5 w-3.5" />
-                    Filme
+                    {t.modal.movieBadge}
                   </>
                 ) : (
                   <>
                     <Tv className="h-3.5 w-3.5" />
-                    Série
+                    {t.modal.seriesBadge}
                   </>
                 )}
               </span>
@@ -182,17 +184,17 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                 className="inline-flex items-center gap-2.5 rounded-md bg-[#E50914] px-7 py-3 text-base font-bold text-white shadow-lg transition hover:bg-[#F40612] cursor-pointer"
               >
                 <Play className="h-5 w-5 fill-current" />
-                Assistir
+                {t.modal.watch}
               </button>
               {item.kind === 'movie' && item.duration && (
                 <span className="text-sm font-medium text-zinc-300">
-                  Duração: {item.duration}
+                  {t.modal.duration}: {item.duration}
                 </span>
               )}
               {item.kind === 'series' && (
                 <span className="text-sm font-medium text-zinc-300">
                   {item.totalSeasons}{' '}
-                  {item.totalSeasons === 1 ? 'Temporada' : 'Temporadas'}
+                  {item.totalSeasons === 1 ? t.modal.seasonSingular : t.modal.seasonPlural}
                 </span>
               )}
             </div>
@@ -204,7 +206,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
           {/* Synopsis */}
           <div>
             <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-              Sinopse
+              {t.modal.synopsis}
             </h3>
             <p className="text-sm leading-relaxed text-zinc-200 sm:text-base">
               {item.description}
@@ -215,7 +217,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
           <div className="rounded-lg border border-white/10 bg-[#141414] p-4">
             <div className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-white">
               <Languages className="h-4 w-4 text-[#E50914]" />
-              Faixa de Áudio / Dublagem
+              {t.modal.audioTracks}
             </div>
             <div className="flex flex-wrap gap-2">
               {audioOptions.map((track) => {
@@ -241,7 +243,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
           {item.kind === 'series' && (
             <div className="border-t border-white/10 pt-6">
               <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <h3 className="text-lg font-bold text-white">Episódios</h3>
+                <h3 className="text-lg font-bold text-white">{t.modal.episodes}</h3>
 
                 {/* Season Selector Tabs */}
                 <div className="flex flex-wrap gap-2">
@@ -256,7 +258,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                           : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
                       }`}
                     >
-                      Temporada {season.seasonNumber}
+                      {t.modal.seasonSingular} {season.seasonNumber}
                     </button>
                   ))}
                 </div>
@@ -306,7 +308,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                           {!ep.active && (
                             <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-2 py-0.5 text-[11px] font-semibold text-red-400 border border-red-500/30">
                               <AlertCircle className="h-3 w-3" />
-                              Indisponível
+                              {t.modal.unavailableBadge}
                             </span>
                           )}
                         </div>
@@ -314,7 +316,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                           {ep.title}
                         </h4>
                         <p className="text-xs text-zinc-400">
-                          Áudio selecionado: {selectedAudio}
+                          {t.modal.selectedAudio}: {selectedAudio}
                         </p>
                       </div>
                     </button>
@@ -322,7 +324,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
                 </div>
               ) : (
                 <div className="rounded-lg border border-dashed border-zinc-700 bg-black/30 p-6 text-center text-sm text-zinc-400">
-                  Nenhum episódio cadastrado para a Temporada{' '}
+                  {t.modal.noEpisodesSeason}{' '}
                   {activeSeasonData?.seasonNumber ?? selectedSeason}.
                 </div>
               )}

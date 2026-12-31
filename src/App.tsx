@@ -3,6 +3,7 @@ import { HomeCatalog } from './components/HomeCatalog';
 import { LandingPage } from './components/LandingPage';
 import { AdminPanel } from './components/admin/AdminPanel';
 import { CatalogProvider, useCatalog } from './context/CatalogContext';
+import { LanguageProvider } from './context/LanguageContext';
 import type { AppView } from './types/media';
 
 const CineFluxApp: React.FC = () => {
@@ -34,9 +35,11 @@ const CineFluxApp: React.FC = () => {
 
 export function App() {
   return (
-    <CatalogProvider>
-      <CineFluxApp />
-    </CatalogProvider>
+    <LanguageProvider>
+      <CatalogProvider>
+        <CineFluxApp />
+      </CatalogProvider>
+    </LanguageProvider>
   );
 }
 
