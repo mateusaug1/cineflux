@@ -95,7 +95,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
   const showHero = Boolean(featuredItem && !query);
 
   return (
-    <div className="min-h-screen bg-[#141414] pb-16 text-white">
+    <div className="min-h-screen bg-[#0f0f0f] pb-16 text-white">
       <Navbar
         activeFilter={filter}
         onChangeFilter={setFilter}
@@ -107,23 +107,23 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
 
       {/* Hero Banner (shown when catalog has items and not searching) */}
       {showHero && featuredItem && (
-        <section className="relative mb-8 flex min-h-[72vh] w-full items-end overflow-hidden pt-20">
+        <section className="relative mx-3 mb-8 mt-28 flex min-h-[420px] items-end overflow-hidden rounded-3xl md:mx-10 md:mt-24">
           <img
             src={featuredItem.backdropUrl || featuredItem.posterUrl}
             alt={featuredItem.title}
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0f0f0f] via-[#0f0f0f]/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-transparent to-black/50" />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-12 md:px-10 md:pb-16">
+          <div className="relative z-10 w-full p-5 md:p-10">
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded bg-[#E50914]/90 px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-white">
                 <Sparkles className="h-3.5 w-3.5" />
                 {t.home.featuredBadge}
               </div>
 
-              <h1 className="font-display text-5xl leading-none tracking-wide text-white drop-shadow-lg sm:text-6xl md:text-7xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-lg sm:text-6xl md:text-7xl">
                 {featuredItem.title}
               </h1>
 
@@ -135,7 +135,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
                 <button
                   id="hero-watch-btn"
                   onClick={handleHeroPlay}
-                  className="inline-flex items-center gap-2.5 rounded-md bg-[#E50914] px-7 py-3 text-base font-bold text-white shadow-lg transition hover:bg-[#F40612] cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#E50914] px-7 py-3 text-base font-bold text-white shadow-lg transition hover:bg-[#F40612] cursor-pointer"
                 >
                   <Play className="h-5 w-5 fill-current" />
                   {t.home.watch}
@@ -143,7 +143,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
                 <button
                   id="hero-info-btn"
                   onClick={() => setSelectedItem(featuredItem)}
-                  className="inline-flex items-center gap-2 rounded-md bg-white/20 px-6 py-3 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/30 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/20 px-6 py-3 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/30 cursor-pointer"
                 >
                   <Info className="h-5 w-5" />
                   {t.home.moreInfo}
@@ -176,7 +176,7 @@ export const HomeCatalog: React.FC<HomeCatalogProps> = ({
             <button
               id="empty-catalog-admin-btn"
               onClick={onGoAdmin}
-              className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#E50914] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#F40612] cursor-pointer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#E50914] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#F40612] cursor-pointer"
             >
               <Settings className="h-4 w-4" />
               {t.home.goToAdmin}

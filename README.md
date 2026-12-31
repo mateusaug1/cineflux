@@ -86,3 +86,12 @@ Acesse `http://localhost:5173` no navegador.
 
 - `.gitignore` bloqueia `node_modules/`, `.env`, `.env.local`, `db.json`, `dist/`, `build/` e arquivos de backup (`*.bak`, `*.backup.json`).
 - Nenhuma senha ou credencial é hardcoded no código-fonte. Caso `VITE_ADMIN_PASSWORD` não esteja configurada, a tela de login do Admin exibirá instruções claras para configurar o `.env`.
+
+---
+
+## Versão 3
+
+- **Sincronização:** o catálogo publicado fica em `public/catalogo.json`. No painel Admin, use **Publicar para todos**.
+- **Token:** no GitHub, crie um *fine-grained token* só para este repositório, com **Contents: Read and write**. Nunca o coloque no código.
+- **Atualização imediata:** defina `VITE_GITHUB_REPO=usuario/repositorio` no build (repositório público). Sem isso, a mudança aparece após o site ser publicado de novo.
+- **Vídeos:** link `.mp4` direto (player CineFlux) ou Google Drive (player do próprio Drive).

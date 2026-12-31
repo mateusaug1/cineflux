@@ -15,6 +15,7 @@ import { useCatalog } from '../../context/CatalogContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSelector } from '../LanguageSelector';
 import { AdminLogin } from './AdminLogin';
+import { PublishBar } from './PublishBar';
 import { MoviesManager } from './MoviesManager';
 import { SeriesManager } from './SeriesManager';
 
@@ -146,6 +147,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToCatalog }) => {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 pt-6 md:px-8">
+        <PublishBar />
         {/* Feedback Banner */}
         {feedback && (
           <div

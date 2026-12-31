@@ -1,3 +1,4 @@
+import { VideoField } from '../VideoField';
 import React, { useState } from 'react';
 import { Edit2, Film, Plus, Save, Trash2, X } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
@@ -198,17 +199,9 @@ export const MoviesManager: React.FC = () => {
 
         <div>
           <label className="mb-1 block text-xs font-semibold text-zinc-400">
-            URL do Vídeo (Stream MP4 / YouTube) *
+            Link do vídeo *
           </label>
-          <input
-            id="movie-video-input"
-            type="url"
-            required
-            value={form.videoUrl}
-            onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
-            placeholder="https://.../video.mp4"
-            className="w-full rounded-lg border border-zinc-700 bg-[#141414] px-3 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none"
-          />
+          <VideoField id="movie-video-input" required value={form.videoUrl} onChange={(v) => setForm({ ...form, videoUrl: v })} />
         </div>
 
         {/* Audio Tracks */}

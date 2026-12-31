@@ -1,3 +1,4 @@
+import { VideoField } from '../VideoField';
 import React, { useEffect, useState } from 'react';
 import { Save, X } from 'lucide-react';
 import type { Episode } from '../../types/media';
@@ -113,14 +114,7 @@ export const EpisodeModal: React.FC<EpisodeModalProps> = ({
             <label className="mb-1 block text-xs font-semibold text-zinc-400">
               URL do Vídeo
             </label>
-            <input
-              id="ep-video-input"
-              type="url"
-              value={videoUrl}
-              onChange={(e) => setVideoUrl(e.target.value)}
-              placeholder="https://.../episodio.mp4"
-              className="w-full rounded-lg border border-zinc-700 bg-[#141414] px-3 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none"
-            />
+            <VideoField id="ep-video-input" value={videoUrl} onChange={setVideoUrl} />
           </div>
 
           <div>

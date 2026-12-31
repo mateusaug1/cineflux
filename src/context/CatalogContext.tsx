@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import exampleDb from '../../db.example.json';
+import { fetchCatalog } from '../sync';
 import type { DatabaseSchema, Episode, Movie, Season, Series } from '../types/media';
 
 const STORAGE_KEY = 'cineflux_db_v1';
@@ -64,6 +65,13 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
       console.error('Erro ao salvar catálogo no LocalStorage:', err);
     }
   }, [db]);
+
+  // Traz o catálogo publicado, sem apagar um rascunho local mais novo
+  useEffect(() => {
+    fetchCatalog().then((remote) => {
+      if (remote) setDb((local) => (remote.updatedAt > local.updatedAt ? remote : local));
+    });
+  }, []);
 
   const touchDb = (updater: (prev: DatabaseSchema) => DatabaseSchema) => {
     setDb((prev) => {
