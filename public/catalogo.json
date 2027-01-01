@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-31T20:27:17.745Z",
+  "updatedAt": "2027-01-01T00:23:34.943Z",
   "movies": [],
   "series": [
     {
@@ -12,7 +12,7 @@
       "rating": "14+",
       "audioTracks": [
         "Original",
-        "Português"
+        "Estonian (eesti)"
       ],
       "totalSeasons": 3,
       "id": "ser-mybzwdam",
