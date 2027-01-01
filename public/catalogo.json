@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2027-01-01T00:23:34.943Z",
+  "updatedAt": "2027-01-01T00:26:24.956Z",
   "movies": [],
   "series": [
     {
       "title": "Käsna-Kalle Kantpüks",
       "description": "Optimistlik Käsna-Kalle elab fantastilises veealuses maailmas koos paljude lahedate ja ebaharilike olenditega. Nende sekka kuuluvad meritäht Patrick, kalmaar Kalmer, härra Krabi, kopepood Plankton ja orav Sandy.",
-      "posterUrl": "https://static.wikia.nocookie.net/international-entertainment-project/images/8/8f/SpongeBob_SquarePants_poster.jpg/revision/latest?cb=20261109214102",
+      "posterUrl": "https://static.wikia.nocookie.net/iepfanon/images/a/a2/SpongeBob_Estonian_DubEst_Studios_LogoV2.png/revision/latest?cb=20261229140339",
       "genre": "Animação",
       "year": 1999,
-      "rating": "14+",
+      "rating": "6+",
       "audioTracks": [
         "Original",
         "Estonian (eesti)"
