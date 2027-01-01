@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2027-01-01T00:26:24.956Z",
+  "updatedAt": "2027-01-01T00:36:47.069Z",
   "movies": [],
   "series": [
     {
@@ -19,7 +19,15 @@
       "seasons": [
         {
           "seasonNumber": 1,
-          "episodes": []
+          "episodes": [
+            {
+              "id": "S01E00",
+              "title": "Theme Song",
+              "videoUrl": "https://drive.google.com/file/d/14O29qZiUAMMD3JjcG4GSVlZ0UblEI_BJ/view",
+              "thumbnailUrl": "https://static.wikia.nocookie.net/iepfanon/images/c/cb/SpongeBob_Estonian_DubEst_Studios_Logo.png/revision/latest?cb=20261222231111",
+              "active": true
+            }
+          ]
         },
         {
           "seasonNumber": 2,
